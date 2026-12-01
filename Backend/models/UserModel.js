@@ -18,7 +18,7 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['student'],
+    enum: ['student','faculty'],
     default: 'student'
   }
 }, { timestamps: true })

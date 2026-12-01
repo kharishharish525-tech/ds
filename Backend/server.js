@@ -4,16 +4,21 @@ import express from 'express'
 import helmet from 'helmet'
 import mongoose from 'mongoose'
 import './models/UserModel.js'
+import logger from './middleware/logger.js'
 import userRoutes from './routes/UserRoutes.js'
 
 const app = express()
 const port = Number(process.env.PORT || 5000)
 const mongoUri = process.env.MONGODB_URI
 
+app.use(logger)
+
 app.use(helmet())
 app.use(cors())
 app.use(express.json())
 app.use('/api/users', userRoutes)
+
+
 
 app.use((error, req, res, next) => {
   console.error(error)
